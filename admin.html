@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Login — Blog Admin | Mugesh Sivakumar</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1420; --ink-soft:#4B5566; --ink-faint:#7C8798;
+    --paper:#F6F4EF; --paper-alt:#FFFFFF; --line:#E4E1D8;
+    --teal:#1FB6A6; --teal-deep:#0E8C7F; --teal-glow:rgba(31,182,166,0.18);
+    --coral:#FF6B4A; --danger:#E14F30;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Inter',sans-serif; background:var(--paper); color:var(--ink); line-height:1.6;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em;}
+  a{color:inherit;}
+  .topbar{background:var(--ink); color:#fff; padding:16px 0;}
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:center;}
+  .wrap{max-width:900px; margin:0 auto; padding:0 24px;}
+  .brand{font-family:'Space Grotesk'; font-weight:700;}
+  .topbar a.home{font-size:0.85rem; color:rgba(255,255,255,0.6);}
+
+  /* LOGIN */
+  .login-screen{min-height:80vh; display:flex; align-items:center; justify-content:center; padding:40px 20px;}
+  .login-box{
+    background:var(--paper-alt); border:1px solid var(--line); border-radius:20px; padding:40px;
+    max-width:380px; width:100%; box-shadow:0 20px 50px -25px rgba(14,20,32,0.25);
+  }
+  .login-box h2{font-size:1.4rem; margin-bottom:8px;}
+  .login-box p{font-size:0.88rem; color:var(--ink-soft); margin-bottom:24px;}
+  input[type=password], input[type=text], input[type=date], textarea{
+    width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px;
+    font-family:'Inter'; font-size:0.9rem; margin-bottom:14px; background:#fff; color:var(--ink);
+  }
+  textarea{resize:vertical; min-height:140px;}
+  label{font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-faint); display:block; margin-bottom:6px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    padding:13px; border-radius:100px; font-weight:600; font-size:0.92rem; cursor:pointer; border:none;
+    background:var(--teal); color:#08211d; transition:background .2s;
+  }
+  .btn:hover{background:var(--teal-deep); color:#fff;}
+  .btn-danger{background:transparent; color:var(--danger); border:1px solid var(--danger); width:auto; padding:8px 16px;}
+  .btn-danger:hover{background:var(--danger); color:#fff;}
+  .btn-secondary{background:transparent; border:1px solid var(--line); color:var(--ink-soft); width:auto; padding:8px 16px;}
+  .error-msg{color:var(--danger); font-size:0.82rem; margin-top:-6px; margin-bottom:14px; display:none;}
+  .notice{
+    background:var(--teal-glow); color:var(--teal-deep); font-size:0.78rem; padding:10px 14px;
+    border-radius:10px; margin-bottom:20px;
+  }
+
+  /* DASHBOARD */
+  #dashboard{display:none; padding:40px 0 80px;}
+  .panel{background:var(--paper-alt); border:1px solid var(--line); border-radius:18px; padding:28px; margin-bottom:28px;}
+  .panel h3{font-size:1.1rem; margin-bottom:18px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .img-preview{
+    width:100%; height:140px; border-radius:10px; background:var(--paper); border:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:14px; color:var(--ink-faint); font-size:0.8rem;
+  }
+  .img-preview img{width:100%; height:100%; object-fit:cover;}
+  .upload-row{display:flex; gap:10px; align-items:center; margin-bottom:14px;}
+  .upload-row input[type=file]{font-size:0.82rem;}
+  .post-item{
+    display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .post-item:last-child{border-bottom:none;}
+  .post-item .thumb{width:64px; height:64px; border-radius:8px; background:var(--paper); flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; color:var(--ink-faint);}
+  .post-item .thumb img{width:100%; height:100%; object-fit:cover;}
+  .post-item .info{flex-grow:1;}
+  .post-item .info h4{font-size:0.95rem;}
+  .post-item .info span{font-size:0.75rem; color:var(--ink-faint); font-family:'IBM Plex Mono';}
+  .post-item .actions{display:flex; gap:8px;}
+  .state-msg{color:var(--ink-faint); font-size:0.88rem; padding:20px 0;}
+  .save-msg{font-size:0.85rem; margin-top:10px; display:none;}
+  .save-msg.ok{color:var(--teal-deep);}
+  .save-msg.err{color:var(--danger);}
+
+  @media (max-width:600px){ .row2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">🔒 Blog Admin</span>
+    <a href="index.html" class="home">← Back to website</a>
+  </div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h2>Owner Login</h2>
+    <p>This area is for the site owner only — used to publish and manage blog posts.</p>
+    <div class="notice">Note: this is a simple front-end lock, not bank-grade security. Don't reuse an important password here, and change the default password in the code before publishing.</div>
+    <label for="pw">Password</label>
+    <input type="password" id="pw" placeholder="Enter owner password" onkeydown="if(event.key==='Enter')tryLogin()">
+    <div class="error-msg" id="loginError">Incorrect password. Try again.</div>
+    <button class="btn" onclick="tryLogin()">Log in</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="wrap">
+
+    <div class="panel">
+      <h3 id="formTitle">✍️ Write a new blog post</h3>
+      <input type="hidden" id="editId">
+      <label>Title</label>
+      <input type="text" id="postTitle" placeholder="e.g. 5 Local SEO Fixes Every Small Business Needs">
+
+      <div class="row2">
+        <div>
+          <label>Publish date</label>
+          <input type="date" id="postDate">
+        </div>
+        <div>
+          <label>Short excerpt (optional — shown in the list)</label>
+          <input type="text" id="postExcerpt" placeholder="One-line summary">
+        </div>
+      </div>
+
+      <label>Cover image</label>
+      <div class="img-preview" id="imgPreview">No image selected</div>
+      <div class="upload-row">
+        <input type="text" id="imgUrl" placeholder="Paste an image URL…" oninput="previewFromUrl()" style="flex:1; margin-bottom:0;">
+      </div>
+      <div class="upload-row">
+        <span style="font-size:0.8rem; color:var(--ink-faint);">or upload a small image (under 1.5MB):</span>
+        <input type="file" id="imgFile" accept="image/*" onchange="handleFileUpload(event)">
+      </div>
+
+      <label>Post content</label>
+      <textarea id="postContent" placeholder="Write today's update here…"></textarea>
+
+      <button class="btn" onclick="savePost()">Publish post</button>
+      <div class="save-msg" id="saveMsg"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📚 Existing posts</h3>
+      <div id="postList" class="state-msg">Loading…</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ⚠️ CHANGE THIS BEFORE PUBLISHING — this is a simple client-side lock, not secure server auth.
+  const OWNER_PASSWORD = "Mugesh@2026";
+
+  let isLoggedIn = false; // in-memory only — resets on page reload (no browser storage used)
+  let currentImageData = ""; // holds either a pasted URL or a base64 data URI
+
+  function tryLogin(){
+    const val = document.getElementById('pw').value;
+    if(val === OWNER_PASSWORD){
+      isLoggedIn = true;
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      document.getElementById('loginError').style.display = 'none';
+      resetForm();
+      loadPostList();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  function previewFromUrl(){
+    const url = document.getElementById('imgUrl').value.trim();
+    if(url){
+      currentImageData = url;
+      document.getElementById('imgPreview').innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='Could not load that image URL'">`;
+    }
+  }
+
+  function handleFileUpload(e){
+    const file = e.target.files[0];
+    if(!file) return;
+    if(file.size > 1.5 * 1024 * 1024){
+      alert('That image is larger than 1.5MB. Please choose a smaller image or paste an image URL instead.');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      currentImageData = ev.target.result; // base64 data URI
+      document.getElementById('imgUrl').value = '';
+      document.getElementById('imgPreview').innerHTML = `<img src="${currentImageData}">`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetForm(){
+    document.getElementById('editId').value = '';
+    document.getElementById('formTitle').textContent = '✍️ Write a new blog post';
+    document.getElementById('postTitle').value = '';
+    document.getElementById('postExcerpt').value = '';
+    document.getElementById('postContent').value = '';
+    document.getElementById('imgUrl').value = '';
+    document.getElementById('imgFile').value = '';
+    document.getElementById('imgPreview').innerHTML = 'No image selected';
+    currentImageData = '';
+    document.getElementById('postDate').value = new Date().toISOString().slice(0,10);
+  }
+
+  function showSaveMsg(text, ok){
+    const el = document.getElementById('saveMsg');
+    el.textContent = text;
+    el.className = 'save-msg ' + (ok ? 'ok' : 'err');
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  async function savePost(){
+    const title = document.getElementById('postTitle').value.trim();
+    const content = document.getElementById('postContent').value.trim();
+    const date = document.getElementById('postDate').value || new Date().toISOString().slice(0,10);
+    const excerpt = document.getElementById('postExcerpt').value.trim();
+    const editId = document.getElementById('editId').value;
+
+    if(!title || !content){
+      showSaveMsg('Please add at least a title and some content.', false);
+      return;
+    }
+
+    const id = editId || ('blogpost:' + Date.now());
+    const post = { id, title, date, excerpt, content, image: currentImageData };
+
+    try{
+      const result = await window.storage.set(id, JSON.stringify(post), true);
+      if(!result){ throw new Error('Storage returned no result'); }
+      showSaveMsg(editId ? 'Post updated ✔' : 'Post published ✔', true);
+      resetForm();
+      loadPostList();
+    }catch(e){
+      console.error('Save error:', e);
+      showSaveMsg('Something went wrong saving this post. Please try again.', false);
+    }
+  }
+
+  async function loadPostList(){
+    const listEl = document.getElementById('postList');
+    listEl.innerHTML = 'Loading…';
+    try{
+      const listResult = await window.storage.list('blogpost:', true);
+      const keys = (listResult && listResult.keys) ? listResult.keys : [];
+      if(!keys.length){
+        listEl.innerHTML = '<div class="state-msg">No posts yet — publish your first one above.</div>';
+        return;
+      }
+      const posts = [];
+      for(const key of keys){
+        try{
+          const res = await window.storage.get(key, true);
+          if(res && res.value) posts.push(JSON.parse(res.value));
+        }catch(e){}
+      }
+      posts.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+      listEl.innerHTML = posts.map(p => `
+        <div class="post-item">
+          <div class="thumb">${p.image ? `<img src="${p.image}" onerror="this.parentElement.textContent='MS'">` : 'MS'}</div>
+          <div class="info">
+            <h4>${p.title}</h4>
+            <span>${p.date}</span>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" onclick='editPost(${JSON.stringify(JSON.stringify(p))})'>Edit</button>
+            <button class="btn btn-danger" onclick="deletePost('${p.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }catch(e){
+      console.error('List error:', e);
+      listEl.innerHTML = '<div class="state-msg">Could not load posts. Please refresh.</div>';
+    }
+  }
+
+  function editPost(postJsonStr){
+    const p = JSON.parse(postJsonStr);
+    document.getElementById('editId').value = p.id;
+    document.getElementById('formTitle').textContent = '✏️ Editing: ' + p.title;
+    document.getElementById('postTitle').value = p.title;
+    document.getElementById('postExcerpt').value = p.excerpt || '';
+    document.getElementById('postContent').value = p.content || '';
+    document.getElementById('postDate').value = p.date;
+    currentImageData = p.image || '';
+    document.getElementById('imgUrl').value = (p.image && p.image.startsWith('http')) ? p.image : '';
+    document.getElementById('imgPreview').innerHTML = p.image ? `<img src="${p.image}">` : 'No image selected';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  async function deletePost(id){
+    if(!confirm('Delete this post permanently?')) return;
+    try{
+      await window.storage.delete(id, true);
+      loadPostList();
+    }catch(e){
+      alert('Could not delete this post. Please try again.');
+      console.error('Delete error:', e);
+    }
+  }
+
+  document.getElementById('postDate').value = new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>

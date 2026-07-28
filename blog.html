@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Mugesh Sivakumar | SEO & Digital Marketing Insights</title>
+<meta name="description" content="SEO tips, Google Ads updates and digital marketing insights from Mugesh Sivakumar.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1420; --ink-soft:#4B5566; --ink-faint:#7C8798;
+    --paper:#F6F4EF; --paper-alt:#FFFFFF; --line:#E4E1D8; --line-dark:#232B3B;
+    --teal:#1FB6A6; --teal-deep:#0E8C7F; --teal-glow:rgba(31,182,166,0.18);
+    --coral:#FF6B4A; --whatsapp:#25D366; --radius:18px;
+    --shadow:0 20px 50px -25px rgba(14,20,32,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Inter',sans-serif; background:var(--paper); color:var(--ink); line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal-deep);
+    font-weight:600; background:var(--teal-glow); padding:6px 14px; border-radius:100px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--teal); display:inline-block;}
+
+  .nav{position:sticky; top:0; z-index:200; background:rgba(14,20,32,0.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,0.08);}
+  .nav-inner{max-width:980px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; color:#fff; font-family:'Space Grotesk'; font-weight:700;}
+  .brand-mark{width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--teal),var(--teal-deep)); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; color:#08211d;}
+  .nav-links{display:flex; gap:24px; align-items:center;}
+  .nav-links a{color:rgba(255,255,255,0.75); font-size:0.9rem; font-weight:500;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{background:var(--teal); color:#08211d !important; font-weight:600; padding:9px 18px; border-radius:100px; font-size:0.85rem;}
+
+  header.hero{background:radial-gradient(ellipse at 20% 0%, #17233A 0%, var(--ink) 55%); color:#fff; padding:64px 0 56px;}
+  header.hero h1{font-size:clamp(2rem,4vw,2.8rem); margin-bottom:12px;}
+  header.hero p{color:rgba(255,255,255,0.65); max-width:560px;}
+
+  main{padding:56px 0 90px;}
+  .state-msg{text-align:center; padding:60px 20px; color:var(--ink-faint);}
+  .post-grid{display:grid; grid-template-columns:1fr; gap:22px;}
+  .post-card{
+    background:var(--paper-alt); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:grid; grid-template-columns:220px 1fr; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .post-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+  .post-thumb{background:var(--line); min-height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .post-thumb img{width:100%; height:100%; object-fit:cover; min-height:180px;}
+  .post-thumb .fallback{font-family:'Space Grotesk'; font-weight:700; color:var(--ink-faint); font-size:2rem;}
+  .post-body{padding:26px 28px;}
+  .post-date{font-family:'IBM Plex Mono'; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-deep); margin-bottom:8px; display:block;}
+  .post-body h3{font-size:1.25rem; margin-bottom:10px;}
+  .post-excerpt{font-size:0.92rem; color:var(--ink-soft); margin-bottom:14px;}
+  .post-full{display:none; font-size:0.92rem; color:var(--ink-soft); white-space:pre-wrap; margin-bottom:14px; line-height:1.7;}
+  .post-full.open{display:block;}
+  .read-more{font-weight:600; font-size:0.85rem; color:var(--teal-deep); cursor:pointer; display:inline-flex; gap:6px; align-items:center;}
+
+  footer{background:var(--ink); color:rgba(255,255,255,0.5); padding:34px 0; text-align:center; font-size:0.82rem; border-top:1px solid rgba(255,255,255,0.08); margin-top:40px;}
+  footer a{color:var(--teal); font-weight:600;}
+  .sticky-wa{
+    position:fixed; bottom:26px; right:26px; z-index:300; background:var(--whatsapp); width:60px; height:60px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px -8px rgba(37,211,102,0.6);
+  }
+
+  @media (max-width:640px){
+    .post-card{grid-template-columns:1fr;}
+    .post-thumb{min-height:160px;}
+    .nav-links{gap:14px;}
+    .nav-links span{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><div class="brand-mark">MS</div> Mugesh Sivakumar</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact" class="nav-cta">Free Audit</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow" style="background:rgba(31,182,166,0.15); color:var(--teal);">The Blog</div>
+    <h1>SEO &amp; Digital Marketing Insights</h1>
+    <p>Practical, no-fluff notes on SEO, Google Ads and growing local businesses online — updated regularly.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="postGrid" class="post-grid">
+    <div class="state-msg">Loading posts…</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Mugesh Sivakumar · <a href="index.html">Home</a> · <a href="https://wa.me/918220595277" target="_blank">WhatsApp</a> · <a href="mailto:mugeshsivakumar.dm@gmail.com">Email</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/918220595277" target="_blank" class="sticky-wa" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.5-.3Z" fill="#fff"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z" fill="#fff"/></svg>
+</a>
+
+<script>
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  function formatDate(iso){
+    try{
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+    }catch(e){ return iso; }
+  }
+
+  function renderPosts(posts){
+    const grid = document.getElementById('postGrid');
+    if(!posts.length){
+      grid.innerHTML = '<div class="state-msg">No posts yet. Check back soon — new SEO &amp; marketing updates are added regularly.</div>';
+      return;
+    }
+    grid.innerHTML = posts.map((p, i) => `
+      <article class="post-card">
+        <div class="post-thumb">
+          ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'fallback\\'>MS</div>'">` : `<div class="fallback">MS</div>`}
+        </div>
+        <div class="post-body">
+          <span class="post-date">${formatDate(p.date)}</span>
+          <h3>${escapeHtml(p.title)}</h3>
+          <p class="post-excerpt">${escapeHtml(p.excerpt || (p.content || '').slice(0,140) + '…')}</p>
+          <div class="post-full" id="full-${i}">${escapeHtml(p.content || '')}</div>
+          <span class="read-more" onclick="toggleFull(${i})" id="toggle-${i}">Read full post →</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function toggleFull(i){
+    const full = document.getElementById('full-'+i);
+    const toggle = document.getElementById('toggle-'+i);
+    const open = full.classList.toggle('open');
+    toggle.textContent = open ? 'Show less ↑' : 'Read full post →';
+  }
+
+  async function loadPosts(){
+    const grid = document.getElementById('postGrid');
+    try{
+      const listResult = await window.storage.list('blogpost:', true);
+      const keys = (listResult && listResult.keys) ? listResult.keys : [];
+      if(!keys.length){ renderPosts([]); return; }
+
+      const posts = [];
+      for(const key of keys){
+        try{
+          const res = await window.storage.get(key, true);
+          if(res && res.value){
+            posts.push(JSON.parse(res.value));
+          }
+        }catch(e){ /* skip unreadable key */ }
+      }
+      posts.sort((a,b) => new Date(b.date) - new Date(a.date));
+      renderPosts(posts);
+    }catch(e){
+      grid.innerHTML = '<div class="state-msg">Could not load posts right now. Please refresh the page.</div>';
+      console.error('Blog load error:', e);
+    }
+  }
+
+  loadPosts();
+</script>
+</body>
+</html>
