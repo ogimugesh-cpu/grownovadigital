@@ -385,10 +385,21 @@
 </head>
 <body>
 
+<!-- Full Website Background Video -->
+<video id="heroVideo" muted playsinline preload="auto">
+    <source src="hero-scroll.mp4" type="video/mp4">
+</video>
+
+<div class="hero-video-overlay"></div>
+
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <div class="brand"><div class="brand-mark">MS</div> Mugesh Sivakumar</div>
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      Mugesh Sivakumar
+    </div>
+
     <div class="nav-links">
       <a href="#services">Services</a>
       <a href="#portfolio">Portfolio</a>
@@ -397,17 +408,24 @@
       <a href="#faq">FAQ</a>
       <a href="#contact" class="nav-cta">Free Audit</a>
     </div>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')"><span></span><span></span><span></span></button>
+
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <!-- HERO -->
 <header class="hero" id="hero">
-<video id="heroVideo" muted playsinline preload="auto">
-    <source src="hero-scroll.mp4" type="video/mp4">
-</video>
-  <div class="hero-video-overlay"></div>
   <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow">SEO &amp; Google Ads Specialist · 4+ Years</div>
+
+      <h1>
+        <span style="color:#ffffff;">Rank higher.</span><br>
+        <span>Convert more.</span><br>
+        <span style="color:#ffffff;">Grow on purpose.</span>
+      </h1>
     <div>
       <div class="hero-eyebrow">SEO &amp; Google Ads Specialist · 4+ Years</div>
             <h1>
@@ -916,27 +934,26 @@
     else{ nav.style.boxShadow = 'none'; }
   });
 
-// ---------- scroll-controlled hero video ----------
+// ---------- Apple-style scroll-controlled video ----------
 if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 
   gsap.registerPlugin(ScrollTrigger);
 
   const heroVideo = document.getElementById("heroVideo");
 
+  heroVideo.pause();
+  heroVideo.currentTime = 0;
+
   heroVideo.addEventListener("loadedmetadata", () => {
 
-    heroVideo.pause();
-    heroVideo.currentTime = 0;
-
-    ScrollTrigger.create({
-      trigger: "#hero",
-      start: "top top",
-      end: "+=200%",
-      pin: true,
-      scrub: true,
-
-      onUpdate: (self) => {
-        heroVideo.currentTime = self.progress * heroVideo.duration;
+    gsap.to(heroVideo, {
+      currentTime: heroVideo.duration,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "body",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true
       }
     });
 
