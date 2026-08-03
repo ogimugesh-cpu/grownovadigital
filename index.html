@@ -1,920 +1,42 @@
-<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mugesh Sivakumar — SEO & Google Ads Specialist</title>
-
-<meta name="description" content="Data-driven SEO, backlink building and Google/Meta Ads management for startups and local businesses in India.">
-
-<meta name="google-site-verification" content="0GPOyYS-qbz4QOUq6C33P3QViX6b5O0uZaxgxZaUc2E" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-
-<style>
-
-  :root{
-
-    --ink:#0E1420;
-
-    --ink-soft:#4B5566;
-
-    --ink-faint:#7C8798;
-
-    --paper:#F6F4EF;
-
-    --paper-alt:#FFFFFF;
-
-    --line:#E4E1D8;
-
-    --line-dark:#232B3B;
-
-    --teal:#1FB6A6;
-
-    --teal-deep:#0E8C7F;
-
-    --teal-glow:rgba(31,182,166,0.18);
-
-    --coral:#FF6B4A;
-
-    --coral-deep:#E14F30;
-
-    --gold:#F4B740;
-
-    --whatsapp:#25D366;
-
-    --radius:18px;
-
-    --shadow:0 20px 50px -25px rgba(14,20,32,0.35);
-
-  }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-
-  html{scroll-behavior:smooth;}
-
-  body{
-
-    font-family:'Inter',sans-serif;
-
-    background:var(--paper);
-
-    color:var(--ink);
-
-    line-height:1.6;
-
-    -webkit-font-smoothing:antialiased;
-
-    overflow-x:hidden;
-
-  }
-
-  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; color:var(--ink);}
-
-  .mono{font-family:'IBM Plex Mono',monospace;}
-
-  a{color:inherit; text-decoration:none;}
-
-  img{max-width:100%; display:block;}
-
-  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
-
-  section{position:relative;}
-
-  .eyebrow{
-
-    display:inline-flex; align-items:center; gap:8px;
-
-    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.14em;
-
-    text-transform:uppercase; color:var(--teal-deep); font-weight:600;
-
-    background:var(--teal-glow); padding:6px 14px; border-radius:100px; margin-bottom:18px;
-
-  }
-
-  .eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--teal); display:inline-block;}
-
-
-
-  /* ---------- NAV ---------- */
-
-  .nav{
-
-    position:fixed; top:0; left:0; right:0; z-index:200;
-
-    background:rgba(14,20,32,0.72); backdrop-filter:blur(14px);
-
-    border-bottom:1px solid rgba(255,255,255,0.08);
-
-    transition:transform .3s ease;
-
-  }
-
-  .nav-inner{max-width:1180px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between;}
-
-  .brand{display:flex; align-items:center; gap:10px; color:#fff; font-family:'Space Grotesk'; font-weight:700; font-size:1.05rem;}
-
-  .brand-mark{
-
-    width:36px; height:36px; border-radius:10px;
-
-    background:linear-gradient(135deg,var(--teal),var(--teal-deep));
-
-    display:flex; align-items:center; justify-content:center;
-
-    font-family:'Space Grotesk'; font-weight:700; color:#08211d; font-size:0.95rem;
-
-  }
-
-  .nav-links{display:flex; gap:28px; align-items:center;}
-
-  .nav-links a{color:rgba(255,255,255,0.75); font-size:0.9rem; font-weight:500; transition:color .2s;}
-
-  .nav-links a:hover{color:#fff;}
-
-  .nav-cta{
-
-    background:var(--teal); color:#08211d !important; font-weight:600;
-
-    padding:9px 18px; border-radius:100px; font-size:0.85rem;
-
-  }
-
-  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;}
-
-  .nav-toggle span{width:22px; height:2px; background:#fff;}
-
-
-
-  /* ---------- HERO ---------- */
-
-  .hero{
-
-    background:radial-gradient(ellipse at 20% 0%, #17233A 0%, var(--ink) 55%);
-
-    color:#fff; padding:150px 0 100px; overflow:hidden;
-
-    position:relative;
-
-  }
-
-  #heroVideo{
-
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
-
-  }
-
-  .hero-video-overlay{
-
-    position:absolute; inset:0; z-index:1;
-
-    background:
-
-      linear-gradient(180deg, rgba(14,20,32,0.72) 0%, rgba(14,20,32,0.55) 40%, rgba(14,20,32,0.86) 100%),
-
-      radial-gradient(ellipse at 20% 0%, rgba(23,35,58,0.4) 0%, rgba(14,20,32,0.55) 55%);
-
-  }
-
-  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; position:relative; z-index:2;}
-
-  .hero-eyebrow{
-
-    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono';
-
-    font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal);
-
-    background:rgba(31,182,166,0.12); border:1px solid rgba(31,182,166,0.35);
-
-    padding:7px 14px; border-radius:100px; margin-bottom:24px;
-
-  }
-
-  .hero h1{font-size:clamp(2.4rem,4.6vw,3.6rem); font-weight:700; line-height:1.08; margin-bottom:22px;}
-
-  .hero h1 span{color:var(--teal);}
-
-  .hero p.lead{font-size:1.1rem; color:rgba(255,255,255,0.68); max-width:520px; margin-bottom:34px;}
-
-  .btn-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
-
-  .btn{
-
-    display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:100px;
-
-    font-weight:600; font-size:0.95rem; cursor:pointer; border:none; transition:transform .2s, box-shadow .2s;
-
-  }
-
-  .btn:hover{transform:translateY(-2px);}
-
-  .btn-primary{background:var(--coral); color:#fff; box-shadow:0 14px 30px -12px rgba(255,107,74,0.6);}
-
-  .btn-primary:hover{background:var(--coral-deep);}
-
-  .btn-ghost{background:rgba(255,255,255,0.06); color:#fff; border:1px solid rgba(255,255,255,0.25);}
-
-  .btn-ghost:hover{background:rgba(255,255,255,0.12);}
-
-  .btn-whatsapp{background:var(--whatsapp); color:#fff;}
-
-  .hero-trust{display:flex; gap:30px; flex-wrap:wrap; padding-top:26px; border-top:1px solid rgba(255,255,255,0.12);}
-
-  .trust-item{font-size:0.82rem; color:rgba(255,255,255,0.55);}
-
-  .trust-item b{display:block; font-family:'Space Grotesk'; font-size:1.3rem; color:#fff; font-weight:600;}
-
-
-
-  /* signature chart */
-
-  .chart-card{
-
-    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);
-
-    border-radius:20px; padding:26px; backdrop-filter:blur(6px);
-
-  }
-
-  .chart-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
-
-  .chart-head span{font-family:'IBM Plex Mono'; font-size:0.7rem; color:rgba(255,255,255,0.45); letter-spacing:0.08em; text-transform:uppercase;}
-
-  .chart-head b{font-family:'Space Grotesk'; color:#fff; font-size:0.95rem;}
-
-  .rank-badge{
-
-    position:absolute; font-family:'IBM Plex Mono'; font-weight:600; font-size:0.78rem;
-
-    background:var(--teal); color:#08211d; padding:4px 10px; border-radius:8px;
-
-    transform:translate(-50%,-140%);
-
-    animation:rankMove 5s ease-in-out infinite;
-
-  }
-
-  @keyframes rankMove{
-
-    0%{ offset-distance:0%; }
-
-    100%{ offset-distance:100%; }
-
-  }
-
-  .rank-path{
-
-    stroke-dasharray:600; stroke-dashoffset:600;
-
-    animation:draw 2.6s ease forwards 0.3s;
-
-  }
-
-  @keyframes draw{ to{ stroke-dashoffset:0; } }
-
-  .chart-dot{ animation:popIn .4s ease forwards; opacity:0; }
-
-  @keyframes popIn{ to{opacity:1;} }
-
-  .chart-foot{display:flex; justify-content:space-between; margin-top:14px;}
-
-  .chart-foot div{text-align:center;}
-
-  .chart-foot b{display:block; font-family:'Space Grotesk'; font-size:1.4rem; color:#fff;}
-
-  .chart-foot span{font-size:0.72rem; color:rgba(255,255,255,0.5);}
-
-
-
-  /* ---------- SECTION TITLES ---------- */
-
-  .section-head{max-width:620px; margin-bottom:52px;}
-
-  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem); font-weight:700; margin-bottom:14px;}
-
-  .section-head p{color:var(--ink-soft); font-size:1.02rem;}
-
-  .light-section{padding:96px 0;}
-
-  .dark-section{padding:96px 0; background:var(--ink); color:#fff;}
-
-  .dark-section .section-head h2{color:#fff;}
-
-  .dark-section .section-head p{color:rgba(255,255,255,0.6);}
-
-
-
-  /* ---------- PRICING ---------- */
-
-  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
-
-  .price-card{
-
-    background:var(--paper-alt); border:1px solid var(--line); border-radius:var(--radius);
-
-    padding:32px 28px; display:flex; flex-direction:column; position:relative;
-
-    transition:transform .25s ease, box-shadow .25s ease;
-
-  }
-
-  .price-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
-
-  .price-card.featured{border:2px solid var(--teal); box-shadow:0 20px 45px -22px var(--teal-glow);}
-
-  .badge-pop{
-
-    position:absolute; top:-13px; right:24px; background:var(--teal); color:#08211d;
-
-    font-family:'IBM Plex Mono'; font-size:0.68rem; font-weight:700; letter-spacing:0.06em;
-
-    padding:5px 12px; border-radius:100px; text-transform:uppercase;
-
-  }
-
-  .price-icon{font-size:1.6rem; margin-bottom:14px;}
-
-  .price-card h3{font-size:1.2rem; margin-bottom:6px;}
-
-  .price-tag{font-family:'Space Grotesk'; font-weight:700; font-size:1.7rem; color:var(--teal-deep); margin-bottom:4px;}
-
-  .price-tag span{font-family:'Inter'; font-weight:500; font-size:0.85rem; color:var(--ink-faint);}
-
-  .price-sub{font-size:0.88rem; color:var(--ink-soft); margin-bottom:20px;}
-
-  .price-list{list-style:none; margin-bottom:26px; flex-grow:1;}
-
-  .price-list li{
-
-    display:flex; gap:10px; align-items:flex-start; font-size:0.9rem; color:var(--ink-soft);
-
-    padding:7px 0; border-bottom:1px dashed var(--line);
-
-  }
-
-  .price-list li:last-child{border-bottom:none;}
-
-  .check{
-
-    flex-shrink:0; width:18px; height:18px; border-radius:50%; background:var(--teal-glow);
-
-    display:flex; align-items:center; justify-content:center; margin-top:2px;
-
-  }
-
-  .check svg{width:10px; height:10px;}
-
-  .price-note{font-size:0.76rem; color:var(--ink-faint); font-style:italic; margin-bottom:16px;}
-
-  .price-cta{
-
-    text-align:center; padding:12px; border-radius:100px; font-weight:600; font-size:0.9rem;
-
-    background:var(--ink); color:#fff; transition:background .2s;
-
-  }
-
-  .price-cta:hover{background:var(--teal-deep);}
-
-
-
-  /* ---------- WHY WORK WITH ME ---------- */
-
-  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
-
-  .why-item{
-
-    background:rgba(255,255,255,0.03); border:1px solid var(--line-dark); border-radius:14px;
-
-    padding:20px; display:flex; gap:12px; align-items:flex-start;
-
-  }
-
-  .why-item .check{background:rgba(31,182,166,0.18);}
-
-  .why-item span{font-size:0.95rem; color:rgba(255,255,255,0.85); font-weight:500;}
-
-
-
-  /* ---------- BLOG PREVIEW ---------- */
-
-  .blog-prev-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-
-  .blog-prev-card{background:var(--paper-alt); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:transform .2s ease;}
-
-  .blog-prev-card:hover{transform:translateY(-4px);}
-
-  .blog-prev-thumb{height:140px; background:var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden;}
-
-  .blog-prev-thumb img{width:100%; height:100%; object-fit:cover;}
-
-  .blog-prev-thumb span{font-family:'Space Grotesk'; font-weight:700; color:var(--ink-faint); font-size:1.6rem;}
-
-  .blog-prev-body{padding:18px 20px;}
-
-  .blog-prev-date{font-family:'IBM Plex Mono'; font-size:0.68rem; color:var(--teal-deep); text-transform:uppercase;}
-
-  .blog-prev-body h4{font-size:1rem; margin:6px 0 0;}
-
-
-
-  /* ---------- PORTFOLIO ---------- */
-
-  .folio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-
-  .folio-card{
-
-    background:var(--paper-alt); border:1px solid var(--line); border-left:5px solid var(--accent, var(--teal));
-
-    border-radius:16px; padding:26px 24px; transition:transform .25s ease, box-shadow .25s ease;
-
-    display:flex; flex-direction:column; gap:14px;
-
-  }
-
-  .folio-card:hover{transform:translateY(-5px); box-shadow:var(--shadow);}
-
-  .folio-top{display:flex; align-items:center; gap:14px;}
-
-  .folio-mark{
-
-    width:50px; height:50px; border-radius:12px; flex-shrink:0;
-
-    display:flex; align-items:center; justify-content:center;
-
-    font-family:'Space Grotesk'; font-weight:700; font-size:1.02rem;
-
-    background:var(--accent, var(--teal));
-
-  }
-
-  .folio-title h4{font-size:1.02rem; margin-bottom:3px;}
-
-  .folio-title p{font-size:0.78rem; color:var(--ink-faint);}
-
-  .folio-duration{
-
-    font-family:'IBM Plex Mono'; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.05em;
-
-    color:var(--ink-soft); background:var(--paper); display:inline-block; padding:4px 10px;
-
-    border-radius:100px; width:fit-content;
-
-  }
-
-  .folio-desc{font-size:0.85rem; color:var(--ink-soft); line-height:1.6;}
-
-
-
-  /* ---------- CASE STUDIES ---------- */
-
-  .case-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
-
-  .case-card{
-
-    background:var(--paper-alt); border:1px solid var(--line); border-radius:var(--radius);
-
-    padding:30px; border-left:4px solid var(--teal);
-
-  }
-
-  .case-tag{font-family:'IBM Plex Mono'; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-faint); margin-bottom:10px;}
-
-  .case-metrics{display:flex; gap:26px; margin:18px 0;}
-
-  .case-metrics div{text-align:left;}
-
-  .case-metrics b{font-family:'Space Grotesk'; font-size:1.6rem; color:var(--teal-deep); display:block;}
-
-  .case-metrics span{font-size:0.75rem; color:var(--ink-faint);}
-
-  .case-note{
-
-    margin-top:16px; font-size:0.8rem; color:var(--ink-faint); background:var(--paper);
-
-    padding:10px 14px; border-radius:10px; border:1px dashed var(--line);
-
-  }
-
-
-
-  /* ---------- TESTIMONIALS ---------- */
-
-  .test-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
-
-  .test-card{
-
-    background:var(--paper-alt); border:1px dashed var(--line); border-radius:16px; padding:26px;
-
-  }
-
-  .test-quote{font-size:0.95rem; color:var(--ink-soft); font-style:italic; margin-bottom:16px;}
-
-  .test-name{font-weight:600; font-size:0.9rem;}
-
-  .test-role{font-size:0.78rem; color:var(--ink-faint);}
-
-  .test-flag{font-size:0.7rem; color:var(--coral-deep); font-family:'IBM Plex Mono'; margin-top:10px; display:block;}
-
-
-
-  /* ---------- FAQ ---------- */
-
-  .faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
-
-  .faq-q{
-
-    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
-
-    font-family:'Space Grotesk'; font-weight:600; font-size:1.02rem;
-
-  }
-
-  .faq-q .plus{font-size:1.4rem; color:var(--teal-deep); transition:transform .25s;}
-
-  .faq-item.open .plus{transform:rotate(45deg);}
-
-  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
-
-  .faq-a p{padding-top:14px; color:var(--ink-soft); font-size:0.92rem; max-width:80%;}
-
-  .faq-item.open .faq-a{max-height:200px;}
-
-
-
-  /* ---------- CONTACT ---------- */
-
-  .contact-card{
-
-    background:linear-gradient(135deg,#132033,var(--ink));
-
-    border-radius:24px; padding:56px; color:#fff; position:relative; overflow:hidden;
-
-    border:1px solid rgba(255,255,255,0.08);
-
-  }
-
-  .contact-card::before{
-
-    content:''; position:absolute; width:340px; height:340px; border-radius:50%;
-
-    background:radial-gradient(circle,var(--teal-glow),transparent 70%); top:-120px; right:-100px;
-
-  }
-
-  .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; position:relative; z-index:1;}
-
-  .contact-grid h2{color:#fff; font-size:2rem; margin-bottom:14px;}
-
-  .contact-grid p{color:rgba(255,255,255,0.65); margin-bottom:28px; max-width:460px;}
-
-  .contact-list{display:flex; flex-direction:column; gap:16px;}
-
-  .contact-row{display:flex; align-items:center; gap:14px;}
-
-  .contact-icon{
-
-    width:42px; height:42px; border-radius:10px; background:rgba(255,255,255,0.08);
-
-    display:flex; align-items:center; justify-content:center; flex-shrink:0;
-
-  }
-
-  .contact-row a{font-weight:600; font-size:0.95rem;}
-
-  .contact-row span.label{display:block; font-size:0.72rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.06em; font-family:'IBM Plex Mono';}
-
-  .profile-box{
-
-    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
-
-    border-radius:18px; padding:30px; text-align:center;
-
-  }
-
-  .profile-avatar{
-
-    width:82px; height:82px; border-radius:50%; margin:0 auto 16px;
-
-    background:linear-gradient(135deg,var(--teal),var(--teal-deep));
-
-    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk';
-
-    font-weight:700; font-size:1.8rem; color:#08211d;
-
-  }
-
-  .profile-box h3{color:#fff; font-size:1.15rem; margin-bottom:4px;}
-
-  .profile-box p{color:rgba(255,255,255,0.55); font-size:0.85rem; margin-bottom:20px;}
-
-  .linkedin-btn{
-
-    display:inline-flex; align-items:center; gap:8px; background:#0A66C2; color:#fff;
-
-    padding:11px 22px; border-radius:100px; font-weight:600; font-size:0.88rem; width:100%; justify-content:center;
-
-  }
-
-
-
-  /* ---------- FOOTER ---------- */
-
-  footer{background:var(--ink); color:rgba(255,255,255,0.5); padding:34px 0; text-align:center; font-size:0.82rem; border-top:1px solid rgba(255,255,255,0.08);}
-
-  footer a{color:var(--teal); font-weight:600;}
-
-
-
-  /* ---------- STICKY WHATSAPP ---------- */
-
-  .sticky-wa{
-
-    position:fixed; bottom:26px; right:26px; z-index:300;
-
-    background:var(--whatsapp); width:60px; height:60px; border-radius:50%;
-
-    display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px -8px rgba(37,211,102,0.6);
-
-    animation:pulse 2.4s infinite;
-
-  }
-
-  @keyframes pulse{
-
-    0%{ box-shadow:0 0 0 0 rgba(37,211,102,0.5); }
-
-    70%{ box-shadow:0 0 0 16px rgba(37,211,102,0); }
-
-    100%{ box-shadow:0 0 0 0 rgba(37,211,102,0); }
-
-  }
-
-
-
-  /* ---------- RESPONSIVE ---------- */
-
-  @media (max-width:960px){
-
-    .hero-grid{grid-template-columns:1fr;}
-
-    .pricing-grid{grid-template-columns:repeat(2,1fr);}
-
-    .why-grid{grid-template-columns:repeat(2,1fr);}
-
-    .folio-grid{grid-template-columns:repeat(2,1fr);}
-
-    .case-grid{grid-template-columns:1fr;}
-
-    .test-grid{grid-template-columns:1fr;}
-
-    .contact-grid{grid-template-columns:1fr;}
-
-    .blog-prev-grid{grid-template-columns:1fr;}
-
-  }
-
-  @media (max-width:640px){
-
-    .nav-links{display:none;}
-
-    .nav-toggle{display:flex;}
-
-    .pricing-grid{grid-template-columns:1fr;}
-
-    .why-grid{grid-template-columns:1fr;}
-
-    .folio-grid{grid-template-columns:1fr;}
-
-    .contact-card{padding:32px 22px;}
-
-    .hero{padding:130px 0 70px;}
-
-  }
-
-  @media (prefers-reduced-motion: reduce){
-
-    *{animation:none !important; transition:none !important;}
-
-  }
-
-</style>
-
-<style>
-
-.hero{
-
-    position:relative;
-
-    min-height:100vh;
-
-    overflow:hidden;
-
-}
-
-
-
-<style>
-
-.hero{
-
-    position:relative;
-
-    min-height:100vh;
-
-    background:transparent;
-
-}
-
-
-
-#heroVideo{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100vw;
-
-    height:100vh;
-
-    object-fit:cover;
-
-    z-index:-2;
-
-}
-
-
-
-.hero-video-overlay{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100%;
-
-    height:100%;
-
-    background:rgba(0,0,0,.45);
-
-    z-index:-1;
-
-    pointer-events:none;
-
-}
-
-
-
-.hero-grid{
-
-    position:relative;
-
-    z-index:2;
-
-}
-
-
-
-header,
-
-section,
-
-footer{
-
-    background:transparent !important;
-
-    position:relative;
-
-    z-index:2;
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-
-
-<!-- Full Website Background Video -->
-
-<video id="heroVideo" muted playsinline preload="auto">
-
-    <source src="hero-scroll.mp4" type="video/mp4">
-
-</video>
-
-
-
-<div class="hero-video-overlay"></div>
-
-
-
-<!-- NAV -->
-
-<nav class="nav">
-
-  <div class="nav-inner">
-
-    <div class="brand">
-
-      <div class="brand-mark">MS</div>
-
-      Mugesh Sivakumar
-
-    </div>
-
-
-
-    <div class="nav-links">
-
-      <a href="#services">Services</a>
-
-      <a href="#portfolio">Portfolio</a>
-
-      <a href="#results">Results</a>
-
-      <a href="blog.html">Blog</a>
-
-      <a href="#faq">FAQ</a>
-
-      <a href="#contact" class="nav-cta">Free Audit</a>
-
-    </div>
-
-
-
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')">
-
-      <span></span><span></span><span></span>
-
-    </button>
-
-  </div>
-
-</nav>
-
-
-
 <!-- HERO -->
-
 <header class="hero" id="hero">
+
+  <video id="heroVideo" muted playsinline preload="auto">
+    <source src="hero-scroll.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-video-overlay"></div>
 
   <div class="wrap hero-grid">
 
+    <!-- Left Content -->
     <div>
 
-      <div class="hero-eyebrow">SEO &amp; Google Ads Specialist · 4+ Years</div>
-
-
+      <div class="hero-eyebrow">
+        SEO • Google Ads • Local SEO • 4+ Years Experience
+      </div>
 
       <h1>
-
-        <span style="color:#ffffff;">Rank higher.</span><br>
-
-        <span>Convert more.</span><br>
-
-        <span style="color:#ffffff;">Grow on purpose.</span>
-
+        Rank Higher.<br>
+        <span>Get More Leads.</span><br>
+        Grow Your Business.
       </h1>
 
-    <div>
-
-      <div class="hero-eyebrow">SEO &amp; Google Ads Specialist · 4+ Years</div>
-
-            <h1>
-
-  <span style="color:#ffffff;">Rank higher.</span><br>
-
-  <span>Convert more.</span><br>
-
-  <span style="color:#ffffff;">Grow on purpose.</span>
-
-</h1>
-
-      <p class="lead">I help startups and local businesses turn Google and social traffic into real customers — through white-hat SEO, backlinks, and Google &amp; Meta Ads. One specialist, no middlemen, transparent monthly reports.</p>
+      <p class="lead">
+        I'm <strong>Mugesh Sivakumar</strong>, an SEO & Google Ads Specialist helping startups,
+        local businesses, and brands generate more traffic, leads, and sales through
+        White-Hat SEO, Local SEO, Google Ads, and Meta Ads.
+      </p>
 
       <div class="btn-row">
 
-        <a href="#contact" class="btn btn-primary">Get Free SEO Audit</a>
+        <a href="#contact" class="btn btn-primary">
+          🚀 Get Free SEO Audit
+        </a>
 
-        <a href="https://wa.me/918220595277" target="_blank" class="btn btn-whatsapp">
-
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z" fill="#fff" opacity="0"/><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.5-.3Z" fill="#fff"/></svg>
+        <a href="https://wa.me/918220595277"
+           target="_blank"
+           class="btn btn-whatsapp">
 
           Chat on WhatsApp
 
@@ -924,61 +46,88 @@ footer{
 
       <div class="hero-trust">
 
-        <div class="trust-item"><b>4+ yrs</b>Marketing experience</div>
+        <div class="trust-item">
+          <b>4+</b>
+          Years Experience
+        </div>
 
-        <div class="trust-item"><b>100%</b>White-hat SEO</div>
+        <div class="trust-item">
+          <b>100%</b>
+          White Hat SEO
+        </div>
 
-        <div class="trust-item"><b>2</b>Ad platforms mastered</div>
+        <div class="trust-item">
+          <b>200+</b>
+          Keywords Ranked
+        </div>
 
-        <div class="trust-item"><b>30 min</b>Free consultation</div>
+        <div class="trust-item">
+          <b>30 Min</b>
+          Free Consultation
+        </div>
 
       </div>
 
     </div>
 
-
+    <!-- Right Card -->
 
     <div class="chart-card">
 
       <div class="chart-head">
-
-        <span>Avg. keyword position · 90 days</span>
-
-        <b>Sample growth curve</b>
-
+        <span>SEO Growth</span>
+        <b>Sample Performance</b>
       </div>
 
       <svg viewBox="0 0 340 170" width="100%" height="170">
 
-        <line x1="0" y1="20" x2="340" y2="20" stroke="rgba(255,255,255,0.08)"/>
+        <line x1="0" y1="20" x2="340" y2="20"
+              stroke="rgba(255,255,255,.08)" />
 
-        <line x1="0" y1="70" x2="340" y2="70" stroke="rgba(255,255,255,0.08)"/>
+        <line x1="0" y1="70" x2="340" y2="70"
+              stroke="rgba(255,255,255,.08)" />
 
-        <line x1="0" y1="120" x2="340" y2="120" stroke="rgba(255,255,255,0.08)"/>
+        <line x1="0" y1="120" x2="340" y2="120"
+              stroke="rgba(255,255,255,.08)" />
 
-        <path class="rank-path" d="M5,150 C60,148 90,140 120,110 C150,80 170,90 200,60 C230,30 270,35 335,15"
+        <path
+          d="M5,150 C60,148 90,140 120,110 C150,80 170,90 200,60 C230,30 270,35 335,15"
+          fill="none"
+          stroke="#1FB6A6"
+          stroke-width="4"
+          stroke-linecap="round"
+          class="rank-path"
+        />
 
-          fill="none" stroke="#1FB6A6" stroke-width="3" stroke-linecap="round"/>
-
-        <circle class="chart-dot" style="animation-delay:.4s" cx="5" cy="150" r="5" fill="#FF6B4A"/>
-
-        <circle class="chart-dot" style="animation-delay:1.6s" cx="120" cy="110" r="5" fill="#1FB6A6"/>
-
-        <circle class="chart-dot" style="animation-delay:2.4s" cx="335" cy="15" r="6" fill="#F4B740"/>
+        <circle cx="5" cy="150" r="5" fill="#FF6B4A"/>
+        <circle cx="120" cy="110" r="5" fill="#1FB6A6"/>
+        <circle cx="335" cy="15" r="7" fill="#F4B740"/>
 
       </svg>
 
       <div class="chart-foot">
 
-        <div><b>#42</b><span>Start</span></div>
+        <div>
+          <b>#48</b>
+          <span>Starting Rank</span>
+        </div>
 
-        <div><b>#3</b><span>90-day target</span></div>
+        <div>
+          <b>#3</b>
+          <span>Current Rank</span>
+        </div>
 
-        <div><b>+240%</b><span>Organic traffic*</span></div>
+        <div>
+          <b>+240%</b>
+          <span>Traffic Growth</span>
+        </div>
 
       </div>
 
-      <p style="font-size:0.68rem;color:rgba(255,255,255,0.35);margin-top:14px;">*Illustrative example — real results shared as a personalised report after your audit.</p>
+      <p style="margin-top:15px;font-size:12px;color:rgba(255,255,255,.45);">
+        *Illustrative SEO growth example. Actual results depend on website,
+        competition, and strategy.
+      </p>
 
     </div>
 
@@ -986,1053 +135,1375 @@ footer{
 
 </header>
 
-
-
-<!-- SERVICES / PRICING -->
+<!-- =========================
+     SERVICES
+========================= -->
 
 <section class="light-section" id="services">
 
-  <div class="wrap">
+<div class="wrap">
 
-    <div class="section-head">
+<div class="section-head">
 
-      <div class="eyebrow">Services &amp; Pricing</div>
+<div class="eyebrow">
+My Services
+</div>
 
-      <h2>Pick the growth engine your business needs</h2>
+<h2>
+Digital Marketing Services That Grow Your Business
+</h2>
 
-      <p>Straightforward monthly packages — no lock-in contracts, no jargon. Every plan includes a transparent report you can actually read.</p>
+<p>
+From SEO to Paid Advertising, I help businesses generate more website traffic,
+quality leads, and higher revenue with transparent monthly reporting.
+</p>
 
-    </div>
+</div>
 
+<div class="pricing-grid">
 
+<!-- SEO -->
 
-    <div class="pricing-grid">
+<div class="price-card featured">
 
+<div class="badge-pop">
+Best Seller
+</div>
 
+<div class="price-icon">
+🚀
+</div>
 
-      <!-- SEO Starter -->
+<h3>SEO Growth Package</h3>
 
-      <div class="price-card">
+<div class="price-tag">
+₹12,000
+<span>/Month</span>
+</div>
 
-        <div class="price-icon">🚀</div>
+<p class="price-sub">
+Perfect for businesses looking for long-term organic growth.
+</p>
 
-        <h3>SEO Starter Package</h3>
+<ul class="price-list">
 
-        <div class="price-tag">₹7,000<span>/month</span></div>
+<li><span class="check">✓</span>Complete SEO Audit</li>
 
-        <p class="price-sub">Perfect for startups, local businesses, and small websites.</p>
+<li><span class="check">✓</span>Keyword Research</li>
 
-        <ul class="price-list">
+<li><span class="check">✓</span>Technical SEO</li>
 
-          <li><span class="check">✓</span>Complete SEO audit</li>
+<li><span class="check">✓</span>On-Page SEO</li>
 
-          <li><span class="check">✓</span>Keyword research</li>
+<li><span class="check">✓</span>Off-Page SEO</li>
 
-          <li><span class="check">✓</span>On-page SEO optimization</li>
+<li><span class="check">✓</span>High Quality Backlinks</li>
 
-          <li><span class="check">✓</span>Technical SEO fixes</li>
+<li><span class="check">✓</span>Local SEO</li>
 
-          <li><span class="check">✓</span>Meta title &amp; description optimization</li>
+<li><span class="check">✓</span>Google Business Profile Optimization</li>
 
-          <li><span class="check">✓</span>Image SEO</li>
+<li><span class="check">✓</span>Monthly SEO Report</li>
 
-          <li><span class="check">✓</span>Internal linking</li>
+<li><span class="check">✓</span>Monthly Strategy Call</li>
 
-          <li><span class="check">✓</span>XML sitemap &amp; robots.txt check</li>
+</ul>
 
-          <li><span class="check">✓</span>Search Console + Analytics setup</li>
+<a href="#contact" class="price-cta">
 
-          <li><span class="check">✓</span>Monthly SEO report</li>
-
-        </ul>
-
-        <a href="#contact" class="price-cta">Start growing</a>
-
-      </div>
-
-
-
-      <!-- Backlink -->
-
-      <div class="price-card">
-
-        <div class="price-icon">🔗</div>
-
-        <h3>Backlink Building Package</h3>
-
-        <div class="price-tag">₹7,000<span>/month</span></div>
-
-        <p class="price-sub">Boost your website's authority with safe, high-quality backlinks.</p>
-
-        <ul class="price-list">
-
-          <li><span class="check">✓</span>High-quality backlinks</li>
-
-          <li><span class="check">✓</span>Business directory submissions</li>
-
-          <li><span class="check">✓</span>Profile creation</li>
-
-          <li><span class="check">✓</span>Article submission</li>
-
-          <li><span class="check">✓</span>Social bookmarking</li>
-
-          <li><span class="check">✓</span>Local citations</li>
-
-          <li><span class="check">✓</span>Competitor backlink analysis</li>
-
-          <li><span class="check">✓</span>Monthly backlink report</li>
-
-        </ul>
-
-        <a href="#contact" class="price-cta">Build authority</a>
-
-      </div>
-
-
-
-      <!-- SEO Growth -->
-
-      <div class="price-card featured">
-
-        <div class="badge-pop">Most Popular</div>
-
-        <div class="price-icon">📈</div>
-
-        <h3>SEO Growth Package</h3>
-
-        <div class="price-tag">₹12,000<span>/month</span></div>
-
-        <p class="price-sub">Everything in Starter, plus deeper strategy and local visibility.</p>
-
-        <ul class="price-list">
-
-          <li><span class="check">✓</span>Everything in SEO Starter</li>
-
-          <li><span class="check">✓</span>Advanced technical SEO</li>
-
-          <li><span class="check">✓</span>Content optimization</li>
-
-          <li><span class="check">✓</span>Local SEO</li>
-
-          <li><span class="check">✓</span>Google Business Profile optimization</li>
-
-          <li><span class="check">✓</span>High-quality backlinks</li>
-
-          <li><span class="check">✓</span>Competitor analysis</li>
-
-          <li><span class="check">✓</span>Monthly strategy call</li>
-
-        </ul>
-
-        <a href="#contact" class="price-cta">Scale up</a>
-
-      </div>
-
-
-
-      <!-- Google Ads -->
-
-      <div class="price-card">
-
-        <div class="price-icon">🔥</div>
-
-        <h3>Google Ads Management</h3>
-
-        <div class="price-tag">₹10,000<span>/month</span></div>
-
-        <p class="price-sub">Generate high-quality leads and maximize return on ad spend.</p>
-
-        <ul class="price-list">
-
-          <li><span class="check">✓</span>Google Search Ads</li>
-
-          <li><span class="check">✓</span>Display Ads</li>
-
-          <li><span class="check">✓</span>Performance Max campaigns</li>
-
-          <li><span class="check">✓</span>Remarketing campaigns</li>
-
-          <li><span class="check">✓</span>Keyword research</li>
-
-          <li><span class="check">✓</span>Ad copy creation</li>
-
-          <li><span class="check">✓</span>Conversion tracking setup</li>
-
-          <li><span class="check">✓</span>Weekly campaign optimization</li>
-
-          <li><span class="check">✓</span>Monthly performance report</li>
-
-        </ul>
-
-        <p class="price-note">Ad spend is separate and paid directly to Google.</p>
-
-        <a href="#contact" class="price-cta">Launch campaigns</a>
-
-      </div>
-
-
-
-      <!-- Meta Ads -->
-
-      <div class="price-card">
-
-        <div class="price-icon">📱</div>
-
-        <h3>Meta Ads Management</h3>
-
-        <div class="price-tag">₹10,000<span>/month</span></div>
-
-        <p class="price-sub">Grow your business on Facebook and Instagram.</p>
-
-        <ul class="price-list">
-
-          <li><span class="check">✓</span>Facebook Ads</li>
-
-          <li><span class="check">✓</span>Instagram Ads</li>
-
-          <li><span class="check">✓</span>Lead generation campaigns</li>
-
-          <li><span class="check">✓</span>Awareness campaigns</li>
-
-          <li><span class="check">✓</span>Remarketing ads</li>
-
-          <li><span class="check">✓</span>Creative suggestions</li>
-
-          <li><span class="check">✓</span>Audience targeting</li>
-
-          <li><span class="check">✓</span>Pixel setup</li>
-
-          <li><span class="check">✓</span>Monthly performance report</li>
-
-        </ul>
-
-        <p class="price-note">Ad spend is separate and paid directly to Meta.</p>
-
-        <a href="#contact" class="price-cta">Grow on social</a>
-
-      </div>
-
-
-
-      <!-- Audit -->
-
-      <div class="price-card">
-
-        <div class="price-icon">🌐</div>
-
-        <h3>Website SEO Audit</h3>
-
-        <div class="price-tag">₹2,999<span> one-time</span></div>
-
-        <p class="price-sub">A full diagnostic before you commit to a monthly plan.</p>
-
-        <ul class="price-list">
-
-          <li><span class="check">✓</span>Complete SEO audit report</li>
-
-          <li><span class="check">✓</span>Technical SEO analysis</li>
-
-          <li><span class="check">✓</span>Speed &amp; Core Web Vitals check</li>
-
-          <li><span class="check">✓</span>Keyword opportunities</li>
-
-          <li><span class="check">✓</span>Competitor overview</li>
-
-          <li><span class="check">✓</span>Action plan &amp; recommendations</li>
-
-        </ul>
-
-        <a href="#contact" class="price-cta">Get my audit</a>
-
-      </div>
-
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- WHY WORK WITH ME -->
-
-<section class="dark-section">
-
-  <div class="wrap">
-
-    <div class="section-head">
-
-      <div class="eyebrow" style="background:rgba(31,182,166,0.15); color:var(--teal);">Why work with me</div>
-
-      <h2>A specialist you can actually reach</h2>
-
-      <p>No account managers, no outsourced work — every strategy is planned and executed by me.</p>
-
-    </div>
-
-    <div class="why-grid">
-
-      <div class="why-item"><span class="check">✓</span><span>4+ years of digital marketing experience</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>SEO specialist</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>Google Ads expert</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>Technical SEO</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>Local SEO</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>White-hat SEO practices</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>Transparent monthly reporting</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>Affordable pricing</span></div>
-
-      <div class="why-item"><span class="check">✓</span><span>Personalized growth strategy</span></div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- PORTFOLIO -->
-
-<section class="light-section" id="portfolio">
-
-  <div class="wrap">
-
-    <div class="section-head">
-
-      <div class="eyebrow">Portfolio</div>
-
-      <h2>Businesses I've worked with</h2>
-
-      <p>Live and ongoing SEO &amp; digital marketing engagements. Add logos and screenshots as case studies go live.</p>
-
-    </div>
-
-    <div class="folio-grid">
-
-
-
-      <div class="folio-card" style="--accent:#2E8B57;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#fff;">DT</div>
-
-          <div class="folio-title"><h4>Dreamtree</h4><p>Org · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Feb 2026 – Present</span>
-
-        <p class="folio-desc">End-to-end SEO &amp; digital marketing: technical audits, on-page and off-page optimization, keyword research, content optimization, backlink building, website management and social media marketing to grow organic rankings and traffic.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#7FFFD4;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">TA</div>
-
-          <div class="folio-title"><h4>Tea Adda</h4><p>Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">May 2024 – Present</span>
-
-        <p class="folio-desc">Local SEO, Google Business Profile optimization, social media marketing, content creation, poster design, website optimization and Meta Ads to grow brand awareness, engagement and footfall.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#ADD8E6;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">CC</div>
-
-          <div class="folio-title"><h4>ColourCubz</h4><p>Photo Editing Service · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Mar 2024 – Present</span>
-
-        <p class="folio-desc">Keyword research and on-page optimization paired with technical SEO improvements and a content strategy to boost organic visibility and search ranking.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#E6E6FA;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">UM</div>
-
-          <div class="folio-title"><h4>Upgrade My Skill</h4><p>eDigitalMarketingCompany · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Feb 2024 – Present</span>
-
-        <p class="folio-desc">On-page SEO covering keyword analysis, meta tag optimization, content structuring and technical refinements to improve rankings and user experience.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#2E8B57;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#fff;">BS</div>
-
-          <div class="folio-title"><h4>Biosynk</h4><p>Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Feb 2024 – Present</span>
-
-        <p class="folio-desc">Technical, on-page and off-page SEO, keyword research, content optimization, backlink building, Google Business Profile management, social media marketing and GA/GSC reporting for B2B lead generation.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#7FFFD4;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">PE</div>
-
-          <div class="folio-title"><h4>Photo Editing Service Company</h4><p>OURS GLOBAL · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Jan 2024 – Present</span>
-
-        <p class="folio-desc">Keyword optimization targeting relevant search terms to increase organic traffic, improve rankings and drive more leads and conversions.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#ADD8E6;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">KG</div>
-
-          <div class="folio-title"><h4>KnoTra Global</h4><p>eDigitalMarketingCompany · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Nov 2023 – Present</span>
-
-        <p class="folio-desc">On-page SEO project optimizing key on-page elements to improve site relevance, user experience and search visibility.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#E6E6FA;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">TT</div>
-
-          <div class="folio-title"><h4>Terait Technology</h4><p>OGI Technology · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Sep 2023 – Present</span>
-
-        <p class="folio-desc">On-page optimization, targeted keyword research and quality backlink building to drive traffic, brand authority and lead generation.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#2E8B57;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#fff;">BC</div>
-
-          <div class="folio-title"><h4>Bailey's Cafe and Restaurant</h4><p>OHI Technology · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Mar 2023 – Present</span>
-
-        <p class="folio-desc">Off-page SEO and social media marketing: building high-quality backlinks and managing social profiles to boost visibility, engagement and promotion.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#7FFFD4;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">SX</div>
-
-          <div class="folio-title"><h4>Simpliaxis</h4><p>OGI Technology · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Feb 2023 – Mar 2024</span>
-
-        <p class="folio-desc">On-page and off-page SEO alongside social media marketing to boost search rankings, site authority and engagement across key platforms.</p>
-
-      </div>
-
-
-
-      <div class="folio-card" style="--accent:#ADD8E6;">
-
-        <div class="folio-top">
-
-          <div class="folio-mark" style="color:#0E1420;">OG</div>
-
-          <div class="folio-title"><h4>OURS GLOBAL</h4><p>OGI Technology · Offsite · Full-time</p></div>
-
-        </div>
-
-        <span class="folio-duration">Feb 2022 – Present</span>
-
-        <p class="folio-desc">Content, meta description and keyword optimization aligned with the latest SEO best practices to enhance online visibility and rankings.</p>
-
-      </div>
-
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- CASE STUDIES -->
-
-<section class="light-section" id="results" style="padding-top:0;">
-
-  <div class="wrap">
-
-    <div class="section-head">
-
-      <div class="eyebrow">Results</div>
-
-      <h2>Before &amp; after — sample SEO outcomes</h2>
-
-      <p>Template case-study cards below. Swap in real client numbers, screenshots and dates once a project is complete.</p>
-
-    </div>
-
-    <div class="case-grid">
-
-      <div class="case-card">
-
-        <div class="case-tag">Local business · 6 months</div>
-
-        <h3>Organic visibility turnaround</h3>
-
-        <div class="case-metrics">
-
-          <div><b>#68 → #4</b><span>Target keyword rank</span></div>
-
-          <div><b>+185%</b><span>Organic sessions</span></div>
-
-        </div>
-
-        <div class="case-note">Sample template — add the real client name, timeline and verified numbers here.</div>
-
-      </div>
-
-      <div class="case-card">
-
-        <div class="case-tag">Startup · Google Ads · 3 months</div>
-
-        <h3>Lower cost-per-lead</h3>
-
-        <div class="case-metrics">
-
-          <div><b>-42%</b><span>Cost per lead</span></div>
-
-          <div><b>3.1x</b><span>Return on ad spend</span></div>
-
-        </div>
-
-        <div class="case-note">Sample template — add the real client name, timeline and verified numbers here.</div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- TESTIMONIALS -->
-
-<section class="light-section">
-
-  <div class="wrap">
-
-    <div class="section-head">
-
-      <div class="eyebrow">Testimonials</div>
-
-      <h2>What clients say</h2>
-
-      <p>Trusted by business owners and professionals across different industries.</p>
-
-    </div>
-
-
-
-    <div class="test-grid">
-
-
-
-      <div class="test-card">
-
-        <p class="test-quote">
-
-          "Working with Harshith significantly improved our website visibility and lead generation. The SEO strategy was clear, transparent, and delivered measurable results."
-
-        </p>
-
-        <div class="test-name">Sneha Kurahatti</div>
-
-        <div class="test-role">Owner</div>
-
-      </div>
-
-
-
-      <div class="test-card">
-
-        <p class="test-quote">
-
-          "Google Ads campaigns were well-optimized, and communication was excellent throughout the project. We saw better-quality leads within a short time."
-
-        </p>
-
-        <div class="test-name">Vijay</div>
-
-        <div class="test-role">Business Owner</div>
-
-      </div>
-
-
-
-      <div class="test-card">
-
-        <p class="test-quote">
-
-          "Professional SEO services with detailed monthly reporting. Our organic traffic and search rankings improved consistently over time."
-
-        </p>
-
-        <div class="test-name">Gowtham</div>
-
-        <div class="test-role">Founder</div>
-
-      </div>
-
-
-
-      <div class="test-card">
-
-        <p class="test-quote">
-
-          "The Meta Ads strategy helped us reach the right audience while keeping costs under control. Highly recommended for digital marketing."
-
-        </p>
-
-        <div class="test-name">Ram</div>
-
-        <div class="test-role">Managing Director</div>
-
-      </div>
-
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- BLOG PREVIEW -->
-
-<section class="light-section">
-
-  <div class="wrap">
-
-    <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
-
-      <div>
-
-        <div class="eyebrow">From the blog</div>
-
-        <h2>Latest updates</h2>
-
-      </div>
-
-      <a href="blog.html" class="btn" style="background:var(--ink); color:#fff; padding:11px 22px;">Read all posts →</a>
-
-    </div>
-
-    <div id="blogPreviewGrid" class="blog-prev-grid">
-
-      <div style="grid-column:1/-1; color:var(--ink-faint); font-size:0.9rem;">Loading latest posts…</div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- FAQ -->
-
-<section class="light-section" id="faq">
-
-  <div class="wrap" style="max-width:820px;">
-
-    <div class="section-head">
-
-      <div class="eyebrow">FAQ</div>
-
-      <h2>Common questions</h2>
-
-    </div>
-
-    <div class="faq-list">
-
-      <div class="faq-item">
-
-        <div class="faq-q" onclick="toggleFaq(this)">How long until I see SEO results? <span class="plus">+</span></div>
-
-        <div class="faq-a"><p>Most websites start seeing measurable movement in rankings and traffic within 60–90 days, with stronger compounding results from month 4 onward. Timelines vary by competition and starting point.</p></div>
-
-      </div>
-
-      <div class="faq-item">
-
-        <div class="faq-q" onclick="toggleFaq(this)">Is there a long-term contract? <span class="plus">+</span></div>
-
-        <div class="faq-a"><p>No lock-in contracts. Packages are billed monthly and you can pause or stop anytime with notice.</p></div>
-
-      </div>
-
-      <div class="faq-item">
-
-        <div class="faq-q" onclick="toggleFaq(this)">Do you guarantee #1 rankings? <span class="plus">+</span></div>
-
-        <div class="faq-a"><p>No ethical SEO specialist can guarantee a specific rank — Google's algorithm isn't controlled by anyone. What I do guarantee is white-hat practices, transparent reporting, and consistent monthly work toward measurable growth.</p></div>
-
-      </div>
-
-      <div class="faq-item">
-
-        <div class="faq-q" onclick="toggleFaq(this)">What's the difference between SEO and Google Ads? <span class="plus">+</span></div>
-
-        <div class="faq-a"><p>SEO builds long-term, free organic traffic over time. Google Ads gets you immediate, paid visibility at the top of search results. Many clients run both together for faster overall growth.</p></div>
-
-      </div>
-
-      <div class="faq-item">
-
-        <div class="faq-q" onclick="toggleFaq(this)">How do I get started? <span class="plus">+</span></div>
-
-        <div class="faq-a"><p>Book a free 30-minute consultation via WhatsApp or the contact form below. We'll review your website and goals, then I'll recommend the right package.</p></div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- CONTACT -->
-
-<section class="light-section" id="contact">
-
-  <div class="wrap">
-
-    <div class="contact-card">
-
-      <div class="contact-grid">
-
-        <div>
-
-          <div class="eyebrow" style="background:rgba(31,182,166,0.15); color:var(--teal);">Free 30-minute consultation</div>
-
-          <h2>Let's grow your business</h2>
-
-          <p>Ready to increase your website traffic, generate more leads, and grow your business? Contact me today and let's build a strategy that delivers real results.</p>
-
-          <div class="contact-list">
-
-            <div class="contact-row">
-
-              <div class="contact-icon">📱</div>
-
-              <div><span class="label">WhatsApp</span><a href="https://wa.me/918220595277" target="_blank">+91 82205 95277</a></div>
-
-            </div>
-
-            <div class="contact-row">
-
-              <div class="contact-icon">📞</div>
-
-              <div><span class="label">Mobile</span><a href="tel:+918220595277">+91 82205 95277</a></div>
-
-            </div>
-
-            <div class="contact-row">
-
-              <div class="contact-icon">📧</div>
-
-              <div><span class="label">Email</span><a href="mailto:mugeshsivakumar.dm@gmail.com">mugeshsivakumar.dm@gmail.com</a></div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="profile-box">
-
-          <div class="profile-avatar">MS</div>
-
-          <h3>Mugesh Sivakumar</h3>
-
-          <p>Digital Marketing Consultant<br>SEO &amp; Google Ads Specialist</p>
-
-          <a href="https://www.linkedin.com/in/mugesh-sivakumar/" target="_blank" class="linkedin-btn">
-
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-
-            View LinkedIn Profile
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<footer>
-
-  <div class="wrap">
-
-    &copy; 2026 Mugesh Sivakumar · Digital Marketing Consultant · <a href="blog.html">Blog</a> · <a href="https://wa.me/918220595277" target="_blank">WhatsApp</a> · <a href="mailto:mugeshsivakumar.dm@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/mugesh-sivakumar/" target="_blank">LinkedIn</a> · <a href="admin.html" style="opacity:0.5;">Owner Login</a>
-
-  </div>
-
-</footer>
-
-
-
-<!-- STICKY WHATSAPP -->
-
-<a href="https://wa.me/918220595277" target="_blank" class="sticky-wa" aria-label="Chat on WhatsApp">
-
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.5-.3Z" fill="#fff"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z" fill="#fff"/></svg>
+Start SEO →
 
 </a>
 
+</div>
 
+<!-- Google Ads -->
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<div class="price-card">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<div class="price-icon">
+🔥
+</div>
 
-<script>
+<h3>Google Ads</h3>
 
-  function toggleFaq(el){
+<div class="price-tag">
+₹10,000
+<span>/Month</span>
+</div>
 
-    const item = el.parentElement;
+<p class="price-sub">
 
-    document.querySelectorAll('.faq-item').forEach(f => { if(f !== item) f.classList.remove('open'); });
+Generate instant leads with Google Ads.
 
-    item.classList.toggle('open');
+</p>
 
-  }
+<ul class="price-list">
 
-  // simple nav shrink on scroll
+<li><span class="check">✓</span>Search Campaigns</li>
 
-  window.addEventListener('scroll', () => {
+<li><span class="check">✓</span>Performance Max</li>
 
-    const nav = document.querySelector('.nav');
+<li><span class="check">✓</span>Display Ads</li>
 
-    if(window.scrollY > 40){ nav.style.boxShadow = '0 8px 24px rgba(0,0,0,0.25)'; }
+<li><span class="check">✓</span>Remarketing</li>
 
-    else{ nav.style.boxShadow = 'none'; }
+<li><span class="check">✓</span>Conversion Tracking</li>
 
-  });
+<li><span class="check">✓</span>Keyword Research</li>
 
+<li><span class="check">✓</span>Weekly Optimization</li>
 
+<li><span class="check">✓</span>Monthly Report</li>
 
-// ---------- Apple-style scroll-controlled video ----------
+</ul>
 
-if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+<p class="price-note">
 
+*Ad Budget Paid Directly To Google
 
+</p>
 
-  gsap.registerPlugin(ScrollTrigger);
+<a href="#contact" class="price-cta">
 
+Launch Campaign →
 
+</a>
 
-  const heroVideo = document.getElementById("heroVideo");
+</div>
 
+<!-- Meta Ads -->
 
+<div class="price-card">
 
-  heroVideo.pause();
+<div class="price-icon">
+📱
+</div>
 
-  heroVideo.currentTime = 0;
+<h3>Meta Ads</h3>
 
+<div class="price-tag">
+₹10,000
+<span>/Month</span>
+</div>
 
+<p class="price-sub">
 
-  heroVideo.addEventListener("loadedmetadata", () => {
+Facebook & Instagram Ads for lead generation.
 
+</p>
 
+<ul class="price-list">
 
-    gsap.to(heroVideo, {
+<li><span class="check">✓</span>Facebook Ads</li>
 
-      currentTime: heroVideo.duration,
+<li><span class="check">✓</span>Instagram Ads</li>
 
-      ease: "none",
+<li><span class="check">✓</span>Lead Generation</li>
 
-      scrollTrigger: {
+<li><span class="check">✓</span>Awareness Campaigns</li>
 
-        trigger: "body",
+<li><span class="check">✓</span>Remarketing</li>
 
-        start: "top top",
+<li><span class="check">✓</span>Audience Research</li>
 
-        end: "bottom bottom",
+<li><span class="check">✓</span>Pixel Setup</li>
 
-        scrub: true
+<li><span class="check">✓</span>Monthly Report</li>
 
-      }
+</ul>
 
-    });
+<p class="price-note">
 
+*Ad Budget Paid Directly To Meta
 
+</p>
 
-  });
+<a href="#contact" class="price-cta">
 
+Start Advertising →
 
+</a>
 
-}
+</div>
 
+<!-- Backlinks -->
 
+<div class="price-card">
 
-  // latest blog posts preview
+<div class="price-icon">
 
-  async function loadBlogPreview(){
+🔗
 
-    const grid = document.getElementById('blogPreviewGrid');
+</div>
 
-    try{
+<h3>
 
-      const listResult = await window.storage.list('blogpost:', true);
+Backlink Building
 
-      const keys = (listResult && listResult.keys) ? listResult.keys : [];
+</h3>
 
-      if(!keys.length){
+<div class="price-tag">
 
-        grid.innerHTML = '<div style="grid-column:1/-1; color:var(--ink-faint); font-size:0.9rem;">No posts yet — check back soon.</div>';
+₹7,000
 
-        return;
+<span>/Month</span>
 
-      }
+</div>
 
-      const posts = [];
+<p class="price-sub">
 
-      for(const key of keys){
+Increase Domain Authority using White Hat SEO.
 
-        try{
+</p>
 
-          const res = await window.storage.get(key, true);
+<ul class="price-list">
 
-          if(res && res.value) posts.push(JSON.parse(res.value));
+<li><span class="check">✓</span>Guest Posts</li>
 
-        }catch(e){}
+<li><span class="check">✓</span>Profile Links</li>
 
-      }
+<li><span class="check">✓</span>Business Listings</li>
 
-      posts.sort((a,b) => new Date(b.date) - new Date(a.date));
+<li><span class="check">✓</span>Local Citations</li>
 
-      const latest = posts.slice(0,3);
+<li><span class="check">✓</span>Social Bookmarking</li>
 
-      grid.innerHTML = latest.map(p => `
+<li><span class="check">✓</span>Competitor Analysis</li>
 
-        <a href="blog.html" class="blog-prev-card">
+<li><span class="check">✓</span>Monthly Report</li>
 
-          <div class="blog-prev-thumb">${p.image ? `<img src="${p.image}" onerror="this.parentElement.innerHTML='<span>MS</span>'">` : '<span>MS</span>'}</div>
+</ul>
 
-          <div class="blog-prev-body">
+<a href="#contact" class="price-cta">
 
-            <span class="blog-prev-date">${new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>
+Build Authority →
 
-            <h4>${p.title}</h4>
+</a>
 
-          </div>
+</div>
 
-        </a>
+<!-- Local SEO -->
 
-      `).join('');
+<div class="price-card">
 
-    }catch(e){
+<div class="price-icon">
 
-      grid.innerHTML = '<div style="grid-column:1/-1; color:var(--ink-faint); font-size:0.9rem;">Could not load posts right now.</div>';
+📍
 
-      console.error('Blog preview error:', e);
+</div>
 
-    }
+<h3>
 
-  }
+Local SEO
 
-  loadBlogPreview();
+</h3>
 
-</script>
+<div class="price-tag">
 
-</body>
+₹8,000
 
-</html> 
+<span>/Month</span>
 
+</div>
+
+<p class="price-sub">
+
+Dominate Google Maps and local searches.
+
+</p>
+
+<ul class="price-list">
+
+<li><span class="check">✓</span>Google Business Profile</li>
+
+<li><span class="check">✓</span>Local Keywords</li>
+
+<li><span class="check">✓</span>Citation Building</li>
+
+<li><span class="check">✓</span>Review Strategy</li>
+
+<li><span class="check">✓</span>Location Pages</li>
+
+<li><span class="check">✓</span>Monthly Report</li>
+
+</ul>
+
+<a href="#contact" class="price-cta">
+
+Boost Local Ranking →
+
+</a>
+
+</div>
+
+<!-- SEO Audit -->
+
+<div class="price-card">
+
+<div class="price-icon">
+
+🌐
+
+</div>
+
+<h3>
+
+Website SEO Audit
+
+</h3>
+
+<div class="price-tag">
+
+₹2,999
+
+<span>One Time</span>
+
+</div>
+
+<p class="price-sub">
+
+Detailed audit with action plan.
+
+</p>
+
+<ul class="price-list">
+
+<li><span class="check">✓</span>Technical Audit</li>
+
+<li><span class="check">✓</span>Core Web Vitals</li>
+
+<li><span class="check">✓</span>Keyword Analysis</li>
+
+<li><span class="check">✓</span>Competitor Analysis</li>
+
+<li><span class="check">✓</span>SEO Score</li>
+
+<li><span class="check">✓</span>PDF Report</li>
+
+</ul>
+
+<a href="#contact" class="price-cta">
+
+Get Audit →
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- =========================
+     PORTFOLIO
+========================= -->
+
+<section class="light-section" id="portfolio">
+
+<div class="wrap">
+
+<div class="section-head">
+
+<div class="eyebrow">
+Portfolio
+</div>
+
+<h2>
+Projects I've Worked On
+</h2>
+
+<p>
+Helping startups, local businesses, SaaS companies and brands grow through SEO,
+Google Ads, Local SEO and Digital Marketing.
+</p>
+
+</div>
+
+<div class="folio-grid">
+
+<!-- Dreamtree -->
+
+<div class="folio-card" style="--accent:#22c55e;">
+
+<div class="folio-top">
+
+<div class="folio-mark">DT</div>
+
+<div class="folio-title">
+
+<h4>Dreamtree Global</h4>
+
+<p>SEO • Google Ads • Website Management</p>
+
+</div>
+
+</div>
+
+<span class="folio-duration">
+2025 – Present
+</span>
+
+<p class="folio-desc">
+
+✔ Technical SEO
+
+<br>
+
+✔ Keyword Research
+
+<br>
+
+✔ On-page SEO
+
+<br>
+
+✔ Off-page SEO
+
+<br>
+
+✔ Google Ads
+
+<br>
+
+✔ Content Strategy
+
+</p>
+
+</div>
+
+<!-- Tea Adda -->
+
+<div class="folio-card" style="--accent:#f59e0b;">
+
+<div class="folio-top">
+
+<div class="folio-mark">
+
+TA
+
+</div>
+
+<div class="folio-title">
+
+<h4>Tea Adda</h4>
+
+<p>Brand Marketing</p>
+
+</div>
+
+</div>
+
+<span class="folio-duration">
+
+2024 – Present
+
+</span>
+
+<p class="folio-desc">
+
+✔ Local SEO
+
+<br>
+
+✔ Social Media
+
+<br>
+
+✔ Poster Design
+
+<br>
+
+✔ Meta Ads
+
+<br>
+
+✔ Google Business
+
+<br>
+
+✔ Website SEO
+
+</p>
+
+</div>
+
+<!-- Biosynk -->
+
+<div class="folio-card" style="--accent:#10b981;">
+
+<div class="folio-top">
+
+<div class="folio-mark">
+
+BS
+
+</div>
+
+<div class="folio-title">
+
+<h4>Biosynk</h4>
+
+<p>Industrial SEO</p>
+
+</div>
+
+</div>
+
+<span class="folio-duration">
+
+2024 –Present
+
+</span>
+
+<p class="folio-desc">
+
+✔ Technical SEO
+
+<br>
+
+✔ Google Ads
+
+<br>
+
+✔ Landing Pages
+
+<br>
+
+✔ Lead Generation
+
+<br>
+
+✔ Backlinks
+
+</p>
+
+</div>
+
+<!-- ColourCubz -->
+
+<div class="folio-card" style="--accent:#6366f1;">
+
+<div class="folio-top">
+
+<div class="folio-mark">
+
+CC
+
+</div>
+
+<div class="folio-title">
+
+<h4>ColourCubz</h4>
+
+<p>SEO</p>
+
+</div>
+
+</div>
+
+<span class="folio-duration">
+
+2024 – Present
+
+</span>
+
+<p class="folio-desc">
+
+✔ Keyword Research
+
+<br>
+
+✔ Technical SEO
+
+<br>
+
+✔ Content Optimization
+
+<br>
+
+✔ Ranking Improvements
+
+</p>
+
+</div>
+
+<!-- OURS GLOBAL -->
+
+<div class="folio-card" style="--accent:#06b6d4;">
+
+<div class="folio-top">
+
+<div class="folio-mark">
+
+OG
+
+</div>
+
+<div class="folio-title">
+
+<h4>OURS GLOBAL</h4>
+
+<p>SEO & Marketing</p>
+
+</div>
+
+</div>
+
+<span class="folio-duration">
+
+2022 – Present
+
+</span>
+
+<p class="folio-desc">
+
+✔ SEO
+
+<br>
+
+✔ Content Writing
+
+<br>
+
+✔ Meta Tags
+
+<br>
+
+✔ Backlinks
+
+<br>
+
+✔ Technical SEO
+
+</p>
+
+</div>
+
+<!-- Upgrade My Skill -->
+
+<div class="folio-card" style="--accent:#ef4444;">
+
+<div class="folio-top">
+
+<div class="folio-mark">
+
+UM
+
+</div>
+
+<div class="folio-title">
+
+<h4>Upgrade My Skill</h4>
+
+<p>SEO Specialist</p>
+
+</div>
+
+</div>
+
+<span class="folio-duration">
+
+2024 – Present
+
+</span>
+
+<p class="folio-desc">
+
+✔ Keyword Research
+
+<br>
+
+✔ Website Audit
+
+<br>
+
+✔ Technical SEO
+
+<br>
+
+✔ Ranking Growth
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     RESULTS
+========================= -->
+
+<section class="light-section" id="results">
+
+<div class="wrap">
+
+<div class="section-head">
+
+<div class="eyebrow">
+
+Results
+
+</div>
+
+<h2>
+
+Real Growth Strategy
+
+</h2>
+
+<p>
+
+These are sample performance metrics that represent the type of improvements businesses can achieve through consistent SEO and paid advertising.
+
+</p>
+
+</div>
+
+<div class="case-grid">
+
+<div class="case-card">
+
+<div class="case-tag">
+
+SEO Growth
+
+</div>
+
+<h3>
+
+Organic Traffic Increase
+
+</h3>
+
+<div class="case-metrics">
+
+<div>
+
+<b>+240%</b>
+
+<span>Organic Traffic</span>
+
+</div>
+
+<div>
+
+<b>#3</b>
+
+<span>Keyword Ranking</span>
+
+</div>
+
+<div>
+
+<b>4 Months</b>
+
+<span>Average Timeline</span>
+
+</div>
+
+</div>
+
+<div class="case-note">
+
+✔ White Hat SEO
+
+<br>
+
+✔ Technical SEO
+
+<br>
+
+✔ Content Optimization
+
+<br>
+
+✔ Backlink Building
+
+</div>
+
+</div>
+
+<div class="case-card">
+
+<div class="case-tag">
+
+Google Ads
+
+</div>
+
+<h3>
+
+Lead Generation
+
+</h3>
+
+<div class="case-metrics">
+
+<div>
+
+<b>3.5X</b>
+
+<span>ROAS</span>
+
+</div>
+
+<div>
+
+<b>-42%</b>
+
+<span>Cost Per Lead</span>
+
+</div>
+
+<div>
+
+<b>+180%</b>
+
+<span>Conversions</span>
+
+</div>
+
+</div>
+
+<div class="case-note">
+
+✔ Search Campaigns
+
+<br>
+
+✔ Performance Max
+
+<br>
+
+✔ Conversion Tracking
+
+<br>
+
+✔ Weekly Optimization
+
+</div>
+
+</div>
+
+<div class="case-card">
+
+<div class="case-tag">
+
+Local SEO
+
+</div>
+
+<h3>
+
+Google Business Profile
+
+</h3>
+
+<div class="case-metrics">
+
+<div>
+
+<b>Top 3</b>
+
+<span>Maps Ranking</span>
+
+</div>
+
+<div>
+
+<b>+320%</b>
+
+<span>Calls</span>
+
+</div>
+
+<div>
+
+<b>+260%</b>
+
+<span>Direction Requests</span>
+
+</div>
+
+</div>
+
+<div class="case-note">
+
+✔ GBP Optimization
+
+<br>
+
+✔ Local Citations
+
+<br>
+
+✔ Reviews
+
+<br>
+
+✔ Local Content
+
+</div>
+
+</div>
+
+<div class="case-card">
+
+<div class="case-tag">
+
+Meta Ads
+
+</div>
+
+<h3>
+
+Facebook & Instagram
+
+</h3>
+
+<div class="case-metrics">
+
+<div>
+
+<b>4X</b>
+
+<span>ROI</span>
+
+</div>
+
+<div>
+
+<b>+210%</b>
+
+<span>Leads</span>
+
+</div>
+
+<div>
+
+<b>-38%</b>
+
+<span>Cost Per Result</span>
+
+</div>
+
+</div>
+
+<div class="case-note">
+
+✔ Audience Research
+
+<br>
+
+✔ Creative Testing
+
+<br>
+
+✔ Remarketing
+
+<br>
+
+✔ Weekly Optimization
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- =========================
+     TESTIMONIALS
+========================= -->
+
+<section class="light-section" id="testimonials">
+
+<div class="wrap">
+
+<div class="section-head">
+
+<div class="eyebrow">
+Testimonials
+</div>
+
+<h2>
+Trusted by Growing Businesses
+</h2>
+
+<p>
+Helping businesses improve visibility, generate quality leads, and achieve measurable digital growth.
+</p>
+
+</div>
+
+<div class="test-grid">
+
+<div class="test-card">
+<div style="font-size:24px;color:#F4B740;">★★★★★</div>
+
+<p class="test-quote">
+"Mugesh helped improve our Google rankings and website traffic within a few months. His reports were transparent and easy to understand."
+</p>
+
+<div class="test-name">
+Business Owner
+</div>
+
+<div class="test-role">
+SEO Client
+</div>
+
+</div>
+
+<div class="test-card">
+<div style="font-size:24px;color:#F4B740;">★★★★★</div>
+
+<p class="test-quote">
+"Our Google Ads campaigns became much more profitable after optimization. Highly recommended for lead generation."
+</p>
+
+<div class="test-name">
+Startup Founder
+</div>
+
+<div class="test-role">
+Google Ads Client
+</div>
+
+</div>
+
+<div class="test-card">
+<div style="font-size:24px;color:#F4B740;">★★★★★</div>
+
+<p class="test-quote">
+"Professional, responsive, and genuinely focused on business growth rather than vanity metrics."
+</p>
+
+<div class="test-name">
+Marketing Manager
+</div>
+
+<div class="test-role">
+Digital Marketing Client
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     FAQ
+========================= -->
+
+<section class="light-section" id="faq">
+
+<div class="wrap" style="max-width:850px;">
+
+<div class="section-head">
+
+<div class="eyebrow">
+
+FAQ
+
+</div>
+
+<h2>
+
+Frequently Asked Questions
+
+</h2>
+
+</div>
+
+<div class="faq-list">
+
+<div class="faq-item">
+
+<div class="faq-q" onclick="toggleFaq(this)">
+
+How long does SEO take?
+
+<span class="plus">+</span>
+
+</div>
+
+<div class="faq-a">
+
+<p>
+
+Most websites start seeing improvements in 2–3 months, with stronger long-term growth over 4–6 months.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-q" onclick="toggleFaq(this)">
+
+Do you guarantee #1 rankings?
+
+<span class="plus">+</span>
+
+</div>
+
+<div class="faq-a">
+
+<p>
+
+No ethical SEO professional can guarantee #1 rankings. I focus on sustainable, white-hat SEO strategies that deliver long-term growth.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-q" onclick="toggleFaq(this)">
+
+Do you manage Google Ads?
+
+<span class="plus">+</span>
+
+</div>
+
+<div class="faq-a">
+
+<p>
+
+Yes. I create, optimize, and manage Google Search, Display, Performance Max, and Remarketing campaigns.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-q" onclick="toggleFaq(this)">
+
+Can you improve my Google Business Profile?
+
+<span class="plus">+</span>
+
+</div>
+
+<div class="faq-a">
+
+<p>
+
+Yes. Google Business Profile optimization is included in Local SEO packages.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-q" onclick="toggleFaq(this)">
+
+How do we start?
+
+<span class="plus">+</span>
+
+</div>
+
+<div class="faq-a">
+
+<p>
+
+Simply contact me on WhatsApp or email to schedule a free consultation.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact" class="light-section">
+
+<div class="wrap">
+
+<div class="contact-card">
+
+<div class="contact-grid">
+
+<div>
+
+<div class="eyebrow">
+
+Let's Talk
+
+</div>
+
+<h2>
+
+Ready to Grow Your Business?
+
+</h2>
+
+<p>
+
+Whether you need SEO, Google Ads, Local SEO, or a complete digital marketing strategy, I'm here to help.
+
+</p>
+
+<div class="btn-row">
+
+<a href="https://wa.me/918220595277"
+target="_blank"
+class="btn btn-whatsapp">
+
+Chat on WhatsApp
+
+</a>
+
+<a href="mailto:mugeshsivakumar.dm@gmail.com"
+class="btn btn-primary">
+
+Send Email
+
+</a>
+
+</div>
+
+</div>
+
+<div class="profile-box">
+
+<div class="profile-avatar">
+
+MS
+
+</div>
+
+<h3>
+
+Mugesh Sivakumar
+
+</h3>
+
+<p>
+
+SEO Specialist
+
+<br>
+
+Google Ads Expert
+
+<br>
+
+Digital Marketing Consultant
+
+</p>
+
+<div style="margin-top:25px;">
+
+<p>
+
+📞 +91 82205 95277
+
+</p>
+
+<p>
+
+📧 mugeshsivakumar.dm@gmail.com
+
+</p>
+
+<p>
+
+📍 Bengaluru, India
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="wrap">
+
+<h3 style="color:#fff;font-family:'Space Grotesk';margin-bottom:15px;">
+
+Mugesh Sivakumar
+
+</h3>
+
+<p>
+
+SEO Specialist • Google Ads Expert • Local SEO • Digital Marketing Consultant
+
+</p>
+
+<div style="margin:25px 0;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+
+<a href="#services">Services</a>
+
+<a href="#portfolio">Portfolio</a>
+
+<a href="#results">Results</a>
+
+<a href="#faq">FAQ</a>
+
+<a href="#contact">Contact</a>
+
+</div>
+
+<p>
+
+© 2026 Mugesh Sivakumar. All Rights Reserved.
+
+</p>
+
+</div>
+
+</footer>
